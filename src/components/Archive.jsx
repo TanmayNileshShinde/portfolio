@@ -1,52 +1,60 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Award, ExternalLink, Search, CheckCircle, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowUpRight, Award, Check, Search, X } from 'lucide-react';
 import { archiveRecords } from '../data/portfolioData';
+
+const categories = ['All', 'Certificate', 'Hackathon', 'Publication'];
 
 export default function Archive() {
   const [searchQuery, setSearchQuery] = useState('');
-  const [categoryFilter, setCategoryFilter] = useState('ALL');
+  const [categoryFilter, setCategoryFilter] = useState('All');
   const [activeModalRecord, setActiveModalRecord] = useState(null);
 
-  const categories = ['ALL', 'CERTIFICATE', 'HACKATHON', 'PUBLICATION'];
+  useEffect(() => {
+    if (!activeModalRecord) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setActiveModalRecord(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeModalRecord]);
 
   const filteredRecords = archiveRecords.filter((rec) => {
-    const matchesCategory = categoryFilter === 'ALL' || rec.category === categoryFilter;
-    const matchesSearch = 
-      rec.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      rec.issuer.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      rec.description.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesCategory =
+      categoryFilter === 'All' || rec.category.toLowerCase() === categoryFilter.toLowerCase();
+    const q = searchQuery.toLowerCase();
+    const matchesSearch =
+      rec.title.toLowerCase().includes(q) ||
+      rec.issuer.toLowerCase().includes(q) ||
+      rec.description.toLowerCase().includes(q);
     return matchesCategory && matchesSearch;
   });
 
   return (
-    <section className="py-24 px-4 sm:px-6 max-w-6xl mx-auto relative" id="archive">
-      {/* Background glow */}
-      <div className="absolute top-1/2 right-10 w-80 h-80 bg-blue-600/10 blur-[150px] rounded-full pointer-events-none -z-10" />
-
-      {/* Header */}
-      <div className="mb-14 text-left">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border border-cyan-400/30 text-xs font-mono text-cyan-300 mb-3 uppercase tracking-wider">
-          <span>05 // Verified Credentials</span>
+    <section id="archive" className="mx-auto max-w-6xl border-t border-[#eef0f5]/[0.08] px-6 py-20">
+      <div className="mb-10 space-y-6">
+        <div className="max-w-2xl">
+          <div className="font-mono text-[12px] text-[#7a8296]">
+            <span className="text-[#38bdf8]">05</span> · Credentials and papers
+          </div>
+          <h2 className="mt-2 text-[32px] font-medium leading-[1.15] tracking-[-0.02em] text-[#eef0f5]">
+            Archive and milestones
+          </h2>
+          <p className="mt-3 text-[15px] leading-relaxed text-[#a3a9b8]">
+            Verified hackathon placements, published research, and technical certifications.
+          </p>
         </div>
-        <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
-          Archive & <span className="text-gradient">Milestones</span>
-        </h2>
-        <p className="text-gray-400 mt-3 text-base sm:text-lg max-w-2xl">
-          Curated record of hackathon awards, academic research publications, and verified technical certifications.
-        </p>
 
-        {/* Filter & Search Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-6">
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div className="inline-flex flex-wrap items-center gap-1 rounded-[10px] border border-[#eef0f5]/[0.08] bg-[#11141c] p-1">
             {categories.map((cat) => (
               <button
                 key={cat}
+                type="button"
                 onClick={() => setCategoryFilter(cat)}
-                className={`px-4 py-1.5 rounded-full font-mono text-xs font-semibold tracking-wider transition-all border ${
+                className={`ease-unslop h-8 rounded-[6px] px-3 text-[13px] transition-colors duration-150 ${
                   categoryFilter === cat
-                    ? 'bg-cyan-500/20 text-cyan-300 border-cyan-400/50 shadow-[0_0_15px_rgba(34,211,238,0.25)]'
-                    : 'glass-panel text-gray-400 border-white/10 hover:text-white hover:border-white/30'
+                    ? 'bg-[#1a1e28] font-medium text-[#38bdf8]'
+                    : 'text-[#7a8296] hover:text-[#eef0f5]'
                 }`}
               >
                 {cat}
@@ -55,129 +63,126 @@ export default function Archive() {
           </div>
 
           <div className="relative w-full sm:w-64">
-            <Search className="absolute left-3.5 top-2.5 w-4 h-4 text-gray-400" />
+            <Search
+              className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#7a8296]"
+              strokeWidth={1.5}
+            />
             <input
               type="text"
-              placeholder="Search records..."
+              placeholder="Search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full glass-panel border border-white/10 focus:border-cyan-400/60 pl-10 pr-4 py-2 rounded-xl text-xs font-mono text-gray-200 placeholder-gray-500 focus:outline-none transition-colors"
+              className="h-9 w-full rounded-[8px] border border-[#eef0f5]/[0.08] bg-[#11141c] pl-9 pr-3 text-[13px] text-[#eef0f5] placeholder-[#7a8296] focus:border-[#38bdf8]/50 focus:outline-none"
             />
           </div>
         </div>
-        <div className="h-1 w-20 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full mt-6" />
       </div>
 
-      {/* Records Grid */}
-      <div className="space-y-3.5 text-left">
+      <div className="divide-y divide-[#eef0f5]/[0.06] overflow-hidden rounded-[14px] border border-[#eef0f5]/[0.08] bg-[#11141c]">
         {filteredRecords.length === 0 ? (
-          <div className="p-10 text-center glass-panel rounded-2xl border border-white/10 font-mono text-xs text-gray-500">
-            NO_MATCHING_RECORDS_FOUND
+          <div className="p-8 text-center font-mono text-[13px] text-[#7a8296]">
+            No matching records found
           </div>
         ) : (
           filteredRecords.map((rec) => (
-            <motion.div
+            <div
               key={rec.id}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4 }}
-              className="glass-panel hover:bg-white/[0.04] p-5 sm:p-6 rounded-2xl border border-white/10 hover:border-cyan-500/40 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 group"
+              className="ease-unslop flex flex-col justify-between gap-4 p-5 transition-colors duration-150 hover:bg-[#1a1e28]/60 sm:flex-row sm:items-center"
             >
               <div className="flex items-start gap-4">
-                <span className="text-cyan-400 font-mono text-xs font-bold shrink-0 pt-1">
-                  {rec.num}.
+                <span className="pt-0.5 font-mono text-[12px] tabular-nums text-[#7a8296]">
+                  {rec.num}
                 </span>
-                <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-cyan-300 transition-colors">
-                      {rec.title}
-                    </h3>
-                    <span className="px-2.5 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 font-mono text-[10px] font-bold uppercase">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-[15px] font-medium text-[#eef0f5]">{rec.title}</h3>
+                    <span className="rounded-[4px] border border-[#eef0f5]/[0.08] bg-[#07080d] px-2 py-0.5 font-mono text-[11px] text-[#7a8296]">
                       {rec.category}
                     </span>
                   </div>
-
-                  <p className="text-gray-400 text-xs font-mono">
-                    {rec.issuer} <span className="text-gray-600">•</span> {rec.date}
-                  </p>
-                  <p className="text-gray-300 text-xs sm:text-sm leading-relaxed max-w-2xl pt-1">
+                  <div className="mt-1 font-mono text-[12px] text-[#7a8296]">
+                    {rec.issuer} · <span className="tabular-nums">{rec.date}</span>
+                  </div>
+                  <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-[#a3a9b8]">
                     {rec.description}
                   </p>
                 </div>
               </div>
 
-              <div className="shrink-0 flex sm:justify-end">
-                <button
-                  onClick={() => setActiveModalRecord(rec)}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl glass-panel text-gray-200 hover:text-white hover:border-cyan-400/50 font-mono text-xs font-medium transition-all"
-                >
-                  <Award className="w-4 h-4 text-cyan-400" />
-                  <span>View Credential</span>
-                </button>
-              </div>
-            </motion.div>
+              <button
+                type="button"
+                onClick={() => setActiveModalRecord(rec)}
+                className="ease-unslop inline-flex h-9 shrink-0 items-center gap-2 rounded-[8px] border border-[#eef0f5]/[0.08] bg-[#1a1e28] px-3 text-[13px] text-[#eef0f5] transition-colors duration-150 hover:border-[#eef0f5]/[0.2]"
+              >
+                <Award className="h-4 w-4 text-[#7a8296]" strokeWidth={1.5} />
+                <span>Inspect</span>
+              </button>
+            </div>
           ))
         )}
       </div>
 
-      {/* Credential Inspection Modal */}
       {activeModalRecord && (
-        <div 
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in"
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#07080d]/85 p-4 backdrop-blur-sm"
           onClick={() => setActiveModalRecord(null)}
         >
-          <div 
-            className="relative w-full max-w-lg glass-panel p-7 rounded-3xl border border-white/20 shadow-2xl space-y-5 text-left"
+          <div
+            className="w-full max-w-lg space-y-5 rounded-[16px] border border-[#eef0f5]/[0.12] bg-[#11141c] p-6"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+            <div className="flex items-start justify-between gap-4 border-b border-[#eef0f5]/[0.08] pb-4">
               <div>
-                <span className="px-2.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-mono text-[10px] font-bold uppercase">
+                <div className="font-mono text-[12px] text-[#38bdf8]">
                   {activeModalRecord.category}
-                </span>
-                <h3 className="text-xl font-bold text-white mt-1.5">
+                </div>
+                <h3 className="mt-1 text-[18px] font-medium text-[#eef0f5]">
                   {activeModalRecord.title}
                 </h3>
               </div>
               <button
+                type="button"
                 onClick={() => setActiveModalRecord(null)}
-                className="p-1.5 rounded-lg text-gray-400 hover:text-white glass-panel border border-white/10"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-[#eef0f5]/[0.08] bg-[#1a1e28] text-[#a3a9b8] hover:text-[#eef0f5]"
+                aria-label="Close credential dialog"
               >
-                <X className="w-4 h-4" />
+                <X className="h-4 w-4" strokeWidth={1.5} />
               </button>
             </div>
 
-            <div className="space-y-3 font-mono text-xs">
-              <div className="flex justify-between py-1.5 border-b border-white/5">
-                <span className="text-gray-400">ISSUING_BODY</span>
-                <span className="text-gray-200 font-medium">{activeModalRecord.issuer}</span>
+            <div className="divide-y divide-[#eef0f5]/[0.06] text-[13px]">
+              <div className="flex justify-between py-2">
+                <span className="text-[#7a8296]">Issuer</span>
+                <span className="text-[#eef0f5]">{activeModalRecord.issuer}</span>
               </div>
-              <div className="flex justify-between py-1.5 border-b border-white/5">
-                <span className="text-gray-400">YEAR</span>
-                <span className="text-cyan-400 font-bold">{activeModalRecord.date}</span>
-              </div>
-              <div className="flex justify-between py-1.5 border-b border-white/5">
-                <span className="text-gray-400">AUTHENTICITY_STATE</span>
-                <span className="text-emerald-400 font-bold flex items-center gap-1">
-                  <CheckCircle className="w-3.5 h-3.5" />
-                  VERIFIED_ON_RECORD
+              <div className="flex justify-between py-2">
+                <span className="text-[#7a8296]">Year</span>
+                <span className="font-mono tabular-nums text-[#eef0f5]">
+                  {activeModalRecord.date}
                 </span>
               </div>
-              <p className="text-gray-300 font-sans text-xs sm:text-sm leading-relaxed pt-2">
-                {activeModalRecord.description}
-              </p>
+              <div className="flex justify-between py-2">
+                <span className="text-[#7a8296]">Status</span>
+                <span className="inline-flex items-center gap-1.5 text-[#4cc38a]">
+                  <Check className="h-4 w-4" strokeWidth={1.5} />
+                  Verified
+                </span>
+              </div>
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
+            <p className="text-[14px] leading-relaxed text-[#a3a9b8]">
+              {activeModalRecord.description}
+            </p>
+
+            <div className="flex justify-end border-t border-[#eef0f5]/[0.08] pt-4">
               <a
                 href={activeModalRecord.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-mono text-xs font-bold transition-all shadow-[0_0_15px_rgba(34,211,238,0.3)]"
+                className="ease-unslop inline-flex h-9 items-center gap-2 rounded-[8px] bg-[#eef0f5] px-4 text-[13px] font-medium text-[#07080d] transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98]"
               >
-                <ExternalLink className="w-3.5 h-3.5" />
-                Verified Link
+                <span>Open reference</span>
+                <ArrowUpRight className="h-4 w-4 text-[#07080d]" strokeWidth={1.5} />
               </a>
             </div>
           </div>

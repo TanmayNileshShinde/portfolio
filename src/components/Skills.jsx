@@ -1,71 +1,51 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { Cloud, Code2, Database, Server, Wrench } from 'lucide-react';
 import { techStackCategories } from '../data/portfolioData';
-import { Code, Server, Database, Wrench, Cloud } from 'lucide-react';
 
-const categoryIcons = [Code, Server, Database, Wrench, Cloud];
+const categoryIcons = [Code2, Server, Database, Wrench, Cloud];
 
 export default function Skills() {
   return (
-    <section className="py-24 px-4 sm:px-6 max-w-6xl mx-auto relative" id="skills">
-      {/* Background radial glow */}
-      <div className="absolute top-1/3 right-0 w-96 h-96 bg-cyan-500/10 blur-[150px] rounded-full pointer-events-none -z-10" />
-
-      {/* Header */}
-      <div className="mb-16 text-left">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border border-cyan-400/30 text-xs font-mono text-cyan-300 mb-3 uppercase tracking-wider">
-          <span>02 // Technical Arsenal</span>
+    <section id="skills" className="mx-auto max-w-6xl border-t border-[#eef0f5]/[0.08] px-6 py-20">
+      <div className="mb-12 max-w-2xl">
+        <div className="font-mono text-[12px] text-[#7a8296]">
+          <span className="text-[#38bdf8]">02</span> · Stack
         </div>
-        <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
-          Skills & <span className="text-gradient">Tech Stack</span>
+        <h2 className="mt-2 text-[32px] font-medium leading-[1.15] tracking-[-0.02em] text-[#eef0f5]">
+          Languages, frameworks, and runtime tooling
         </h2>
-        <p className="text-gray-400 mt-3 text-base sm:text-lg max-w-2xl">
-          The languages, frameworks, real-time protocols, databases, and infrastructure tooling I use to design, build, ship, and scale modern software systems.
+        <p className="mt-3 text-[15px] leading-relaxed text-[#a3a9b8]">
+          Core technologies used across shipped real-time web applications, backend APIs, and database schemas.
         </p>
-        <div className="h-1 w-20 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full mt-4" />
       </div>
 
-      {/* Categories Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {techStackCategories.map((category, idx) => {
-          const Icon = categoryIcons[idx] || Code;
+          const Icon = categoryIcons[idx] || Code2;
           return (
-            <motion.div
+            <div
               key={category.num}
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="glass-panel p-6 sm:p-7 rounded-3xl border border-white/10 hover:border-cyan-500/40 transition-all duration-300 flex flex-col justify-between text-left group"
+              className="flex flex-col justify-between rounded-[14px] border border-[#eef0f5]/[0.08] bg-[#11141c] p-6"
             >
               <div>
-                {/* Header */}
-                <div className="flex items-center gap-3.5 mb-5">
-                  <div className="p-3 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 group-hover:scale-110 group-hover:border-cyan-400/40 transition-all duration-300">
-                    <Icon className="w-5 h-5" />
+                <div className="mb-5 flex items-center justify-between border-b border-[#eef0f5]/[0.08] pb-4">
+                  <div className="flex items-center gap-2.5">
+                    <Icon className="h-4 w-4 text-[#7a8296]" strokeWidth={1.5} />
+                    <h3 className="text-[15px] font-medium text-[#eef0f5]">{category.title}</h3>
                   </div>
-                  <div>
-                    <span className="text-[11px] font-mono text-cyan-400/70 block">
-                      {category.num}. SYSTEM_PILLAR
-                    </span>
-                    <h3 className="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors">
-                      {category.title}
-                    </h3>
-                  </div>
+                  <span className="font-mono text-[12px] tabular-nums text-[#7a8296]">
+                    {category.num}
+                  </span>
                 </div>
 
-                {/* Subgroups */}
                 <div className="space-y-4">
                   {category.groups.map((group, gIdx) => (
-                    <div key={gIdx} className="space-y-2">
-                      <span className="text-[10px] font-mono font-bold tracking-widest text-gray-400 uppercase block">
-                        {group.label}
-                      </span>
+                    <div key={gIdx}>
+                      <div className="mb-2 text-[12px] text-[#7a8296]">{group.label}</div>
                       <div className="flex flex-wrap gap-2">
-                        {group.skills.map((skill, sIdx) => (
+                        {group.skills.map((skill) => (
                           <span
-                            key={sIdx}
-                            className="px-3 py-1 text-xs font-mono text-gray-200 bg-white/[0.04] border border-white/10 rounded-xl hover:border-cyan-400/50 hover:bg-cyan-950/30 hover:text-cyan-300 transition-all duration-200 cursor-default"
+                            key={skill}
+                            className="rounded-[6px] border border-[#eef0f5]/[0.08] bg-[#07080d] px-2.5 py-1 font-mono text-[12px] text-[#a3a9b8]"
                           >
                             {skill}
                           </span>
@@ -75,16 +55,7 @@ export default function Skills() {
                   ))}
                 </div>
               </div>
-
-              {/* Bottom footer tag */}
-              <div className="mt-6 pt-3 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-gray-500">
-                <span>Production Verified</span>
-                <span className="text-emerald-400 flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  Active
-                </span>
-              </div>
-            </motion.div>
+            </div>
           );
         })}
       </div>

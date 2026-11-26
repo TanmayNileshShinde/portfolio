@@ -1,19 +1,18 @@
 export * from './portfolioData';
 
-// exports
 import { personalInfo, techStackCategories, projectsList, education } from './portfolioData';
 
 export const stats = [
-  { value: "4+", label: "Production Deployments" },
-  { value: "8+", label: "Interactive Games & Apps" },
-  { value: "100%", label: "Responsive & Modern" },
-  { value: "Real-Time", label: "Architecture Focus" }
+  { value: `${projectsList.length}`, label: 'Shipped systems across web & telemetry' },
+  { value: '8', label: 'Interactive canvas games in React Nexus' },
+  { value: '528', label: 'Recorded yearly GitHub commits' },
+  { value: '2026', label: 'BE Computer Engineering graduation' },
 ];
 
-export const skillsCategories = techStackCategories.map(cat => ({
+export const skillsCategories = techStackCategories.map((cat) => ({
   category: cat.title,
-  icon: "terminal",
-  skills: cat.groups.flatMap(g => g.skills)
+  icon: 'terminal',
+  skills: cat.groups.flatMap((g) => g.skills),
 }));
 
 export const projects = projectsList;

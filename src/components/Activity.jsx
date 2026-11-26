@@ -1,6 +1,5 @@
-import React, { useState, useMemo } from 'react';
-import { motion } from 'framer-motion';
-import { GitCommit, Flame, Trophy, CodeXml, Terminal } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { Code2, GitCommit } from 'lucide-react';
 import { telemetryData } from '../data/portfolioData';
 
 function generateContributions() {
@@ -19,7 +18,7 @@ function generateContributions() {
       const dateStr = date.toLocaleDateString('en-US', {
         month: 'short',
         day: 'numeric',
-        year: 'numeric'
+        year: 'numeric',
       });
 
       const isWeekend = d === 0 || d === 6;
@@ -27,8 +26,6 @@ function generateContributions() {
       const rand = seed - Math.floor(seed);
 
       let count = 0;
-      let level = 0;
-
       if (w > 46) {
         count = Math.floor(rand * 5) + 1;
       } else if (!isWeekend && rand > 0.42) {
@@ -37,18 +34,21 @@ function generateContributions() {
         count = Math.floor(rand * 4) + 1;
       }
 
-      if (count === 0) level = 0;
-      else if (count <= 2) level = 1;
-      else if (count <= 4) level = 2;
-      else if (count <= 6) level = 3;
-      else level = 4;
-
+      const level = count === 0 ? 0 : count <= 2 ? 1 : count <= 4 ? 2 : count <= 6 ? 3 : 4;
       week.push({ date: dateStr, count, level });
     }
     grid.push(week);
   }
   return grid;
 }
+
+const HEATMAP_COLORS = [
+  'bg-[#11141c] border-[#eef0f5]/[0.06]',
+  'bg-[#132940] border-[#1d3b5c]',
+  'bg-[#1b4a75] border-[#266094]',
+  'bg-[#2574b5] border-[#3890d6]',
+  'bg-[#38bdf8] border-[#7dd3fc]',
+];
 
 export default function Activity() {
   const [activeSubTab, setActiveSubTab] = useState('github');
@@ -57,146 +57,121 @@ export default function Activity() {
   const contributionGrid = useMemo(() => generateContributions(), []);
 
   return (
-    <section className="py-24 px-4 sm:px-6 max-w-6xl mx-auto relative" id="activity">
-      {/* Background glow */}
-      <div className="absolute top-1/3 left-1/4 w-96 h-96 bg-cyan-500/10 blur-[150px] rounded-full pointer-events-none -z-10" />
-
-      {/* Header */}
-      <div className="mb-14 text-left">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border border-cyan-400/30 text-xs font-mono text-cyan-300 mb-3 uppercase tracking-wider">
-          <span>04 // Engineering Cadence</span>
+    <section id="activity" className="mx-auto max-w-6xl border-t border-[#eef0f5]/[0.08] px-6 py-20">
+      <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+        <div className="max-w-2xl">
+          <div className="font-mono text-[12px] text-[#7a8296]">
+            <span className="text-[#38bdf8]">04</span> · Engineering cadence
+          </div>
+          <h2 className="mt-2 text-[32px] font-medium leading-[1.15] tracking-[-0.02em] text-[#eef0f5]">
+            Activity and problem solving
+          </h2>
+          <p className="mt-3 text-[15px] leading-relaxed text-[#a3a9b8]">
+            Commit distribution and algorithmic practice across data structures and graph problems.
+          </p>
         </div>
-        <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
-          Activity & <span className="text-gradient">Telemetry</span>
-        </h2>
-        <p className="text-gray-400 mt-3 text-base sm:text-lg max-w-2xl">
-          Continuous delivery metrics, code review frequency, and algorithmic problem-solving telemetry.
-        </p>
 
-        {/* Tab Switcher */}
-        <div className="flex flex-wrap items-center gap-2.5 mt-6 font-mono text-xs">
+        <div className="inline-flex items-center gap-1 rounded-[10px] border border-[#eef0f5]/[0.08] bg-[#11141c] p-1">
           <button
+            type="button"
             onClick={() => setActiveSubTab('github')}
-            className={`px-4 py-2 rounded-full font-bold tracking-wider transition-all flex items-center gap-2 border ${
+            className={`ease-unslop inline-flex h-8 items-center gap-2 rounded-[6px] px-3 text-[13px] transition-colors duration-150 ${
               activeSubTab === 'github'
-                ? 'bg-cyan-500/20 text-cyan-300 border-cyan-400/50 shadow-[0_0_15px_rgba(34,211,238,0.25)]'
-                : 'glass-panel text-gray-400 border-white/10 hover:text-white hover:border-white/30'
+                ? 'bg-[#1a1e28] font-medium text-[#eef0f5]'
+                : 'text-[#7a8296] hover:text-[#eef0f5]'
             }`}
           >
-            <GitCommit className="w-4 h-4 text-cyan-400" />
-            01 // GITHUB.LOG
+            <GitCommit className="h-4 w-4 text-[#7a8296]" strokeWidth={1.5} />
+            <span>GitHub activity</span>
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveSubTab('leetcode')}
-            className={`px-4 py-2 rounded-full font-bold tracking-wider transition-all flex items-center gap-2 border ${
+            className={`ease-unslop inline-flex h-8 items-center gap-2 rounded-[6px] px-3 text-[13px] transition-colors duration-150 ${
               activeSubTab === 'leetcode'
-                ? 'bg-cyan-500/20 text-cyan-300 border-cyan-400/50 shadow-[0_0_15px_rgba(34,211,238,0.25)]'
-                : 'glass-panel text-gray-400 border-white/10 hover:text-white hover:border-white/30'
+                ? 'bg-[#1a1e28] font-medium text-[#eef0f5]'
+                : 'text-[#7a8296] hover:text-[#eef0f5]'
             }`}
           >
-            <CodeXml className="w-4 h-4 text-blue-400" />
-            02 // LEETCODE.LOG
+            <Code2 className="h-4 w-4 text-[#7a8296]" strokeWidth={1.5} />
+            <span>LeetCode stats</span>
           </button>
         </div>
-
-        <div className="h-1 w-20 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full mt-6" />
       </div>
 
-      {/* GitHub Log View */}
-      {activeSubTab === 'github' && (
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="space-y-6"
-        >
-          {/* 4 Metric Cards */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-left">
-            <div className="glass-panel p-5 rounded-2xl border border-white/10 hover:border-cyan-500/40 transition-all">
-              <span className="text-gray-400 text-xs uppercase tracking-wider block">Year_Commits</span>
-              <p className="text-3xl font-extrabold text-white mt-1">{telemetryData.github.yearCommits}</p>
-              <span className="text-gray-500 text-[11px] block mt-0.5">Past 365 Days</span>
+      {activeSubTab === 'github' ? (
+        <div className="space-y-6">
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <div className="rounded-[12px] border border-[#eef0f5]/[0.08] bg-[#11141c] p-5">
+              <div className="text-[13px] text-[#7a8296]">Annual commits</div>
+              <div className="mt-2 font-mono text-[28px] font-medium leading-none tabular-nums text-[#eef0f5]">
+                {telemetryData.github.yearCommits}
+              </div>
+              <div className="mt-2 text-[12px] text-[#7a8296]">Trailing 12 months</div>
             </div>
 
-            <div className="glass-panel p-5 rounded-2xl border border-white/10 hover:border-cyan-500/40 transition-all">
-              <span className="text-gray-400 text-xs uppercase tracking-wider block">Active_Days</span>
-              <p className="text-3xl font-extrabold text-cyan-400 mt-1">{telemetryData.github.activeDays}</p>
-              <span className="text-gray-500 text-[11px] block mt-0.5">Days with commits</span>
+            <div className="rounded-[12px] border border-[#eef0f5]/[0.08] bg-[#11141c] p-5">
+              <div className="text-[13px] text-[#7a8296]">Active days</div>
+              <div className="mt-2 font-mono text-[28px] font-medium leading-none tabular-nums text-[#38bdf8]">
+                {telemetryData.github.activeDays}
+              </div>
+              <div className="mt-2 text-[12px] text-[#7a8296]">Days with commits</div>
             </div>
 
-            <div className="glass-panel p-5 rounded-2xl border border-white/10 hover:border-cyan-500/40 transition-all">
-              <span className="text-gray-400 text-xs uppercase tracking-wider block">Current_Streak</span>
-              <p className="text-3xl font-extrabold text-emerald-400 mt-1 flex items-baseline gap-1">
-                {telemetryData.github.currentStreak}
-                <span className="text-xs font-normal text-gray-400">d</span>
-              </p>
-              <span className="text-gray-500 text-[11px] block mt-0.5">Continuous streak</span>
+            <div className="rounded-[12px] border border-[#eef0f5]/[0.08] bg-[#11141c] p-5">
+              <div className="text-[13px] text-[#7a8296]">Current streak</div>
+              <div className="mt-2 font-mono text-[28px] font-medium leading-none tabular-nums text-[#eef0f5]">
+                {telemetryData.github.currentStreak}d
+              </div>
+              <div className="mt-2 text-[12px] text-[#7a8296]">Consecutive days</div>
             </div>
 
-            <div className="glass-panel p-5 rounded-2xl border border-white/10 hover:border-cyan-500/40 transition-all">
-              <span className="text-gray-400 text-xs uppercase tracking-wider block">Max_Streak</span>
-              <p className="text-3xl font-extrabold text-amber-400 mt-1 flex items-baseline gap-1">
-                {telemetryData.github.maxStreak}
-                <span className="text-xs font-normal text-gray-400">d</span>
-              </p>
-              <span className="text-gray-500 text-[11px] block mt-0.5">Personal record</span>
+            <div className="rounded-[12px] border border-[#eef0f5]/[0.08] bg-[#11141c] p-5">
+              <div className="text-[13px] text-[#7a8296]">Longest streak</div>
+              <div className="mt-2 font-mono text-[28px] font-medium leading-none tabular-nums text-[#eef0f5]">
+                {telemetryData.github.maxStreak}d
+              </div>
+              <div className="mt-2 text-[12px] text-[#7a8296]">Personal peak</div>
             </div>
           </div>
 
-          {/* Interactive Heatmap Matrix */}
-          <div className="glass-panel p-6 sm:p-7 rounded-3xl border border-white/10 space-y-4 text-left">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
-              <div className="flex items-center gap-2 font-mono text-xs text-gray-300">
-                <span className="text-cyan-400">$</span>
-                <span className="font-bold">git log --contributions --timeline</span>
-                <span className="text-gray-500 ml-2 hidden sm:inline">@{telemetryData.github.username}</span>
-              </div>
-
-              <div className="font-mono text-xs text-cyan-400 h-4">
-                {hoveredDay ? (
-                  <span>
-                    <strong className="text-white">{hoveredDay.count}</strong> contributions on {hoveredDay.date}
-                  </span>
-                ) : (
-                  <span className="text-gray-500 text-[11px]">Hover over matrix cells to inspect date</span>
-                )}
-              </div>
+          <div className="rounded-[14px] border border-[#eef0f5]/[0.08] bg-[#11141c] p-6">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#eef0f5]/[0.08] pb-3">
+              <span className="font-mono text-[13px] text-[#a3a9b8]">
+                github.com/{telemetryData.github.username}
+              </span>
+              <span className="font-mono text-[12px] tabular-nums text-[#7a8296]">
+                {hoveredDay
+                  ? `${hoveredDay.count} commits on ${hoveredDay.date}`
+                  : 'Select or hover a day cell'}
+              </span>
             </div>
 
-            {/* Matrix Viewport */}
-            <div className="overflow-x-auto pb-2">
+            <div className="overflow-x-auto pb-1">
               <div className="min-w-[720px] space-y-2">
-                <div className="flex font-mono text-[10px] text-gray-500 pl-8 justify-between pr-2">
+                <div className="flex justify-between pl-9 pr-1 font-mono text-[12px] text-[#7a8296]">
                   {telemetryData.github.months.map((m, idx) => (
-                    <span key={idx} className="tracking-widest">{m}</span>
+                    <span key={idx}>{m}</span>
                   ))}
                 </div>
 
                 <div className="flex gap-2">
-                  <div className="flex flex-col justify-between py-1 text-[9px] font-mono text-gray-500 shrink-0 select-none">
+                  <div className="flex shrink-0 select-none flex-col justify-between py-0.5 font-mono text-[11px] text-[#7a8296]">
                     <span>Sun</span>
-                    <span>Mon</span>
                     <span>Wed</span>
-                    <span>Fri</span>
                     <span>Sat</span>
                   </div>
 
-                  <div className="flex gap-1 flex-1">
+                  <div className="flex flex-1 gap-1">
                     {contributionGrid.map((week, wIdx) => (
-                      <div key={wIdx} className="flex flex-col gap-1 flex-1">
+                      <div key={wIdx} className="flex flex-1 flex-col gap-1">
                         {week.map((day, dIdx) => (
                           <div
                             key={dIdx}
                             onMouseEnter={() => setHoveredDay(day)}
                             onMouseLeave={() => setHoveredDay(null)}
-                            className={`w-full aspect-square rounded-sm border transition-all cursor-pointer ${
-                              day.level === 0 ? 'bg-white/[0.03] border-white/5 hover:border-gray-500' :
-                              day.level === 1 ? 'bg-cyan-950/70 border-cyan-900 hover:border-cyan-400' :
-                              day.level === 2 ? 'bg-cyan-800 border-cyan-700 hover:border-cyan-300' :
-                              day.level === 3 ? 'bg-cyan-500 border-cyan-400 hover:border-cyan-200' :
-                              'bg-cyan-300 border-white shadow-[0_0_8px_rgba(34,211,238,0.7)]'
-                            }`}
+                            className={`aspect-square w-full cursor-pointer rounded-[2px] border transition-colors duration-150 ${HEATMAP_COLORS[day.level]}`}
                           />
                         ))}
                       </div>
@@ -204,124 +179,107 @@ export default function Activity() {
                   </div>
                 </div>
 
-                {/* Legend */}
-                <div className="flex items-center justify-end gap-2 pt-3 font-mono text-[10px] text-gray-400">
+                <div className="flex items-center justify-end gap-2 pt-2 font-mono text-[12px] text-[#7a8296]">
                   <span>Less</span>
-                  <div className="w-2.5 h-2.5 rounded-sm bg-white/[0.03] border border-white/5" />
-                  <div className="w-2.5 h-2.5 rounded-sm bg-cyan-950/70 border border-cyan-900" />
-                  <div className="w-2.5 h-2.5 rounded-sm bg-cyan-800 border border-cyan-700" />
-                  <div className="w-2.5 h-2.5 rounded-sm bg-cyan-500 border border-cyan-400" />
-                  <div className="w-2.5 h-2.5 rounded-sm bg-cyan-300 border border-white" />
+                  {HEATMAP_COLORS.map((cls, i) => (
+                    <span key={i} className={`h-3 w-3 rounded-[2px] border ${cls}`} />
+                  ))}
                   <span>More</span>
                 </div>
               </div>
             </div>
           </div>
-        </motion.div>
-      )}
-
-      {/* LeetCode Log View */}
-      {activeSubTab === 'leetcode' && (
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="space-y-6 text-left"
-        >
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 font-mono">
-            <div className="glass-panel p-7 rounded-3xl border border-white/10 flex flex-col justify-between">
-              <div>
-                <span className="text-gray-400 text-xs uppercase tracking-wider block">PROBLEMS_SOLVED</span>
-                <div className="text-4xl font-extrabold text-white mt-2">
-                  {telemetryData.leetcode.totalSolved}
-                  <span className="text-sm font-normal text-gray-500 ml-1.5">
-                    / {telemetryData.leetcode.totalQuestions}
-                  </span>
-                </div>
-              </div>
-
-              <div className="space-y-3 pt-6 border-t border-white/10 mt-6">
-                <div className="flex justify-between text-xs">
-                  <span className="text-gray-400">Acceptance Rate</span>
-                  <span className="text-emerald-400 font-bold">{telemetryData.leetcode.acceptanceRate}</span>
-                </div>
-                <div className="flex justify-between text-xs">
-                  <span className="text-gray-400">Ranking</span>
-                  <span className="text-cyan-400 font-bold">{telemetryData.leetcode.ranking}</span>
-                </div>
-                <div className="flex justify-between text-xs">
-                  <span className="text-gray-400">Active Streak</span>
-                  <span className="text-amber-400 font-bold">{telemetryData.leetcode.streak}</span>
-                </div>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
+          <div className="flex flex-col justify-between rounded-[14px] border border-[#eef0f5]/[0.08] bg-[#11141c] p-6 md:col-span-4">
+            <div>
+              <div className="text-[13px] text-[#7a8296]">Problems solved</div>
+              <div className="mt-2 font-mono text-[32px] font-medium leading-none tabular-nums text-[#eef0f5]">
+                {telemetryData.leetcode.totalSolved}
+                <span className="ml-2 text-[14px] text-[#7a8296]">
+                  / {telemetryData.leetcode.totalQuestions}
+                </span>
               </div>
             </div>
 
-            <div className="glass-panel p-7 rounded-3xl border border-white/10 md:col-span-2 flex flex-col justify-center space-y-5">
-              <span className="text-gray-400 text-xs uppercase tracking-wider block">DIFFICULTY_DISTRIBUTION</span>
-
-              {/* Easy */}
-              <div className="space-y-1.5">
-                <div className="flex justify-between text-xs">
-                  <span className="text-emerald-400 font-bold">Easy</span>
-                  <span className="text-gray-300">
-                    {telemetryData.leetcode.easy} <span className="text-gray-500">/ {telemetryData.leetcode.easyTotal}</span>
-                  </span>
-                </div>
-                <div className="w-full h-2.5 rounded-full bg-white/5 overflow-hidden">
-                  <div 
-                    className="h-full rounded-full bg-emerald-500 transition-all duration-700"
-                    style={{ width: `${(telemetryData.leetcode.easy / telemetryData.leetcode.easyTotal) * 100}%` }}
-                  />
-                </div>
+            <div className="mt-6 space-y-3 border-t border-[#eef0f5]/[0.08] pt-4 text-[13px]">
+              <div className="flex justify-between">
+                <span className="text-[#7a8296]">Acceptance rate</span>
+                <span className="font-mono tabular-nums text-[#eef0f5]">
+                  {telemetryData.leetcode.acceptanceRate}
+                </span>
               </div>
-
-              {/* Medium */}
-              <div className="space-y-1.5">
-                <div className="flex justify-between text-xs">
-                  <span className="text-amber-400 font-bold">Medium</span>
-                  <span className="text-gray-300">
-                    {telemetryData.leetcode.medium} <span className="text-gray-500">/ {telemetryData.leetcode.mediumTotal}</span>
-                  </span>
-                </div>
-                <div className="w-full h-2.5 rounded-full bg-white/5 overflow-hidden">
-                  <div 
-                    className="h-full rounded-full bg-amber-500 transition-all duration-700"
-                    style={{ width: `${(telemetryData.leetcode.medium / telemetryData.leetcode.mediumTotal) * 100}%` }}
-                  />
-                </div>
+              <div className="flex justify-between">
+                <span className="text-[#7a8296]">Percentile</span>
+                <span className="font-mono tabular-nums text-[#38bdf8]">
+                  {telemetryData.leetcode.ranking}
+                </span>
               </div>
-
-              {/* Hard */}
-              <div className="space-y-1.5">
-                <div className="flex justify-between text-xs">
-                  <span className="text-rose-400 font-bold">Hard</span>
-                  <span className="text-gray-300">
-                    {telemetryData.leetcode.hard} <span className="text-gray-500">/ {telemetryData.leetcode.hardTotal}</span>
-                  </span>
-                </div>
-                <div className="w-full h-2.5 rounded-full bg-white/5 overflow-hidden">
-                  <div 
-                    className="h-full rounded-full bg-rose-500 transition-all duration-700"
-                    style={{ width: `${(telemetryData.leetcode.hard / telemetryData.leetcode.hardTotal) * 100}%` }}
-                  />
-                </div>
+              <div className="flex justify-between">
+                <span className="text-[#7a8296]">Active streak</span>
+                <span className="font-mono tabular-nums text-[#eef0f5]">
+                  {telemetryData.leetcode.streak}
+                </span>
               </div>
             </div>
           </div>
 
-          {/* Badges */}
-          <div className="glass-panel p-6 rounded-2xl border border-white/10 space-y-3 font-mono">
-            <span className="text-gray-400 text-xs uppercase tracking-wider block">VERIFIED_LEETCODE_BADGES</span>
-            <div className="flex flex-wrap gap-2.5">
-              {telemetryData.leetcode.badges.map((b, idx) => (
-                <div key={idx} className="px-3.5 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs flex items-center gap-2">
-                  <Trophy className="w-3.5 h-3.5 text-amber-400" />
-                  <span>{b}</span>
+          <div className="flex flex-col justify-between rounded-[14px] border border-[#eef0f5]/[0.08] bg-[#11141c] p-6 md:col-span-8">
+            <div className="text-[14px] font-medium text-[#eef0f5]">Difficulty breakdown</div>
+
+            <div className="my-6 space-y-5">
+              {[
+                {
+                  label: 'Easy',
+                  count: telemetryData.leetcode.easy,
+                  total: telemetryData.leetcode.easyTotal,
+                  color: 'bg-[#4cc38a]',
+                },
+                {
+                  label: 'Medium',
+                  count: telemetryData.leetcode.medium,
+                  total: telemetryData.leetcode.mediumTotal,
+                  color: 'bg-[#d99b43]',
+                },
+                {
+                  label: 'Hard',
+                  count: telemetryData.leetcode.hard,
+                  total: telemetryData.leetcode.hardTotal,
+                  color: 'bg-[#e5484d]',
+                },
+              ].map((row) => (
+                <div key={row.label} className="space-y-2">
+                  <div className="flex justify-between text-[13px]">
+                    <span className="text-[#a3a9b8]">{row.label}</span>
+                    <span className="font-mono tabular-nums text-[#eef0f5]">
+                      {row.count}{' '}
+                      <span className="text-[#7a8296]">/ {row.total}</span>
+                    </span>
+                  </div>
+                  <div className="h-2 w-full overflow-hidden rounded-[4px] bg-[#07080d]">
+                    <div
+                      className={`h-full ${row.color}`}
+                      style={{ width: `${(row.count / row.total) * 100}%` }}
+                    />
+                  </div>
                 </div>
               ))}
             </div>
+
+            <div className="flex flex-wrap items-center gap-2 border-t border-[#eef0f5]/[0.08] pt-4 font-mono text-[12px] text-[#7a8296]">
+              <span>Milestones:</span>
+              {telemetryData.leetcode.badges.map((badge) => (
+                <span
+                  key={badge}
+                  className="rounded-[6px] border border-[#eef0f5]/[0.08] bg-[#07080d] px-2.5 py-1 text-[#a3a9b8]"
+                >
+                  {badge}
+                </span>
+              ))}
+            </div>
           </div>
-        </motion.div>
+        </div>
       )}
     </section>
   );
