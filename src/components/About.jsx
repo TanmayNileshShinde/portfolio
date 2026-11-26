@@ -59,9 +59,9 @@ export default function About() {
             </p>
           </div>
 
-          <div className="mt-8 flex items-center gap-2 border-t border-[#eef0f5]/[0.08] pt-4 font-mono text-[12px] text-[#7a8296]">
+          <div className="mt-8 flex items-center gap-2 border-t border-[#eef0f5]/[0.08] pt-4 text-[13px] text-[#7a8296]">
             <MapPin className="h-4 w-4 text-[#7a8296]" strokeWidth={1.5} />
-            <span>
+            <span className="font-comic">
               {personalInfo.locationFull} · Available for software engineering roles
             </span>
           </div>
@@ -76,9 +76,9 @@ export default function About() {
                 className="h-full w-full object-cover"
               />
             </div>
-            <div className="mt-3 flex items-center justify-between px-1 font-mono text-[12px] text-[#7a8296]">
-              <span>Engineering workstation</span>
-              <span>Linux · VS Code</span>
+            <div className="mt-3 flex items-center justify-between px-1 text-[12px] text-[#7a8296]">
+              <span className="font-comic text-[13px] text-[#a3a9b8]">Engineering workstation</span>
+              <span className="font-mono">Linux · VS Code</span>
             </div>
           </div>
 

@@ -12,6 +12,10 @@ import ErrorBoundary from './components/ErrorBoundary';
 
 export default function App() {
   useEffect(() => {
+    if (localStorage.getItem('portfolio_font') === 'comic') {
+      document.documentElement.dataset.font = 'comic';
+    }
+
     const handleScroll = () => {
       const sections = [
         { id: 'contact', title: 'Contact — Tanmay Shinde' },

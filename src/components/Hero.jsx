@@ -78,9 +78,9 @@ export default function Hero() {
                 className="h-full w-full object-cover"
               />
             </div>
-            <div className="mt-3 flex items-center justify-between px-1 font-mono text-[12px] text-[#7a8296]">
-              <span className="text-[#a3a9b8]">{personalInfo.shortName} Shinde</span>
-              <span>BE Computer Engineering · 2022–2026</span>
+            <div className="mt-3 flex items-center justify-between px-1 text-[13px] text-[#7a8296]">
+              <span className="font-comic text-[14px] text-[#eef0f5]">{personalInfo.shortName} Shinde</span>
+              <span className="font-mono text-[12px]">BE Computer Engineering · 2022–2026</span>
             </div>
           </div>
         </div>

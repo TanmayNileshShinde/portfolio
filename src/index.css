@@ -4,7 +4,12 @@
   :root {
     --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-comic: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive, sans-serif;
     color-scheme: dark;
+  }
+
+  html[data-font="comic"] {
+    --font-sans: var(--font-comic);
   }
 
   html {
@@ -37,6 +42,10 @@
 
 .font-mono {
   font-family: var(--font-mono);
+}
+
+.font-comic {
+  font-family: var(--font-comic);
 }
 
 .ease-unslop {

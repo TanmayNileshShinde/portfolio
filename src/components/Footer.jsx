@@ -7,6 +7,21 @@ export default function Footer() {
   const [copied, setCopied] = useState(false);
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [comicFont, setComicFont] = useState(
+    () => typeof window !== 'undefined' && localStorage.getItem('portfolio_font') === 'comic'
+  );
+
+  const toggleComicFont = () => {
+    const next = !comicFont;
+    setComicFont(next);
+    if (next) {
+      document.documentElement.dataset.font = 'comic';
+      localStorage.setItem('portfolio_font', 'comic');
+    } else {
+      delete document.documentElement.dataset.font;
+      localStorage.removeItem('portfolio_font');
+    }
+  };
 
   const copyEmail = () => {
     navigator.clipboard.writeText(personalInfo.email);
@@ -179,19 +194,34 @@ export default function Footer() {
       </div>
 
       <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-[#eef0f5]/[0.08] pt-6 text-[13px] text-[#7a8296]">
-        <span>
+        <span className="font-comic text-[14px] text-[#a3a9b8]">
           {personalInfo.name} · {new Date().getFullYear()}
         </span>
 
-        <button
-          type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="ease-unslop inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-[#eef0f5]/[0.08] bg-[#11141c] px-3 font-mono text-[12px] text-[#a3a9b8] transition-colors duration-150 hover:text-[#eef0f5]"
-          aria-label="Scroll to top"
-        >
-          <span>Top</span>
-          <ArrowUp className="h-3.5 w-3.5" strokeWidth={1.5} />
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleComicFont}
+            className={`ease-unslop inline-flex h-8 items-center rounded-[6px] border px-3 font-comic text-[12px] transition-colors duration-150 ${
+              comicFont
+                ? 'border-[#38bdf8]/50 bg-[#1a1e28] text-[#38bdf8]'
+                : 'border-[#eef0f5]/[0.08] bg-[#11141c] text-[#a3a9b8] hover:text-[#eef0f5]'
+            }`}
+            aria-pressed={comicFont}
+          >
+            {comicFont ? 'Comic Sans: On' : 'Comic Sans mode'}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="ease-unslop inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-[#eef0f5]/[0.08] bg-[#11141c] px-3 font-mono text-[12px] text-[#a3a9b8] transition-colors duration-150 hover:text-[#eef0f5]"
+            aria-label="Scroll to top"
+          >
+            <span>Top</span>
+            <ArrowUp className="h-3.5 w-3.5" strokeWidth={1.5} />
+          </button>
+        </div>
       </div>
     </footer>
   );
