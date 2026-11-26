@@ -6,8 +6,8 @@ export const personalInfo = {
   domain: "tanmay.dev",
   title: "Tanmay Shinde — Full Stack Engineer",
   roleDisplay: "Full-Stack Engineer",
-  location: "Navi Mumbai, MH",
-  locationFull: "Navi Mumbai, Maharashtra, India",
+  location: "Mumbai, MH",
+  locationFull: "Mumbai, Maharashtra, India",
   timezone: "Asia/Kolkata (IST)",
   email: "tanmaynileshshinde@gmail.com",
   github: "https://github.com/TanmayNileshShinde",
@@ -17,7 +17,7 @@ export const personalInfo = {
   leetcode: "https://leetcode.com/u/tanmayshinde/",
   leetcodeUsername: "tanmayshinde",
   availableForHire: true,
-  bio: "Full-stack engineer based in Navi Mumbai, India. I build real-time collaboration tools, WebRTC media pipelines, and interactive web applications with React, TypeScript, and Node.js.",
+  bio: "Full-stack engineer based in Mumbai, India. I build real-time collaboration tools, WebRTC media pipelines, and interactive web applications with React, TypeScript, and Node.js.",
   resumeUrl: "/Tanmay-Shinde-Resume.pdf",
 };
 
