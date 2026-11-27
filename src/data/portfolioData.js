@@ -373,9 +373,9 @@ export const telemetryData = {
 };
 
 export const education = {
-  degree: "Bachelor of Engineering in Computer Engineering",
-  institution: "Shah & Anchor Kutchhi Engineering College (SAKEC), Mumbai",
-  period: "2026–2029",
+  degree: "Bachelor of Technology, Computer Engineering",
+  institution: "Shah And Anchor Kutchhi Engineering College (SAKEC), Mumbai",
+  period: "Aug 2026 – May 2029",
   location: "Mumbai, Maharashtra",
   status: "Second Year Undergraduate",
   focus: "Full-Stack Systems, Real-Time Architecture, Distributed Systems, Databases",
@@ -395,5 +395,25 @@ export const education = {
   achievements: [
     "1st place in Internal Hackathon 2025 for real-time collaboration tooling",
     "Led full-stack implementation across multiple student engineering projects",
+  ],
+  priorAcademicHistory: [
+    {
+      title: "Diploma in Computer Engineering",
+      institution: "VPM's Polytechnic",
+      period: "Sep 2023 – May 2026",
+      highlight: "Grade 93.18",
+      summary:
+        "Won 1st Place in Year 1 Environmental Day Competition (Sustainable Energy Management System). Built React Nexus, AI Virtual Mouse (Python/OpenCV), Mobile Survey App, and One-Word-A-Day.",
+      skills: ["React.js", "Mobile App Dev", "Python / OpenCV"],
+    },
+    {
+      title: "Indian Certificate of Secondary Education (ICSE · 10th Grade)",
+      institution: "Vasant Vihar High School & Junior College",
+      period: "Jul 2014 – Mar 2023",
+      highlight: "Class Monitor & Student Council",
+      summary:
+        "Elected Class Monitor and Student Council Representative. Active in school cricket, football, and throwball teams.",
+      skills: ["Leadership", "Teamwork"],
+    },
   ],
 };

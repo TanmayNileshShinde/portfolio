@@ -1,27 +1,6 @@
 import { Check } from 'lucide-react';
 import { education } from '../data';
 
-const milestones = [
-  {
-    title: 'Computer Engineering Degree',
-    organization: education.institution,
-    period: 'Curriculum & core',
-    desc: 'Coursework in operating systems, computer networks, algorithms, and relational database design.',
-  },
-  {
-    title: 'Client-Side Systems Engineering',
-    organization: 'Web architecture focus',
-    period: 'Frameworks',
-    desc: 'Real-time multi-user UI engineered with React, WebRTC media pipelines, and state isolation.',
-  },
-  {
-    title: 'Production Delivery',
-    organization: 'Independent & collaborative builds',
-    period: 'Deployments',
-    desc: 'Auth flows, WebSocket rooms, and cloud persistence deployed to live user-facing environments.',
-  },
-];
-
 export default function Education() {
   return (
     <section id="education" className="mx-auto max-w-6xl border-t border-[#eef0f5]/[0.08] px-6 py-20">
@@ -68,17 +47,35 @@ export default function Education() {
         </div>
 
         <div className="flex flex-col gap-4 lg:col-span-5">
-          {milestones.map((item) => (
+          {education.priorAcademicHistory.map((item) => (
             <div
-              key={item.title}
-              className="rounded-[12px] border border-[#eef0f5]/[0.08] bg-[#11141c] p-5"
+              key={item.institution}
+              className="flex flex-1 flex-col justify-between rounded-[12px] border border-[#eef0f5]/[0.08] bg-[#11141c] p-5"
             >
-              <div className="flex items-center justify-between gap-2 font-mono text-[12px] text-[#7a8296]">
-                <span>{item.organization}</span>
-                <span>{item.period}</span>
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[12px] text-[#7a8296]">
+                  <span className="text-[#38bdf8]">{item.institution}</span>
+                  <span className="tabular-nums">{item.period}</span>
+                </div>
+                <h4 className="mt-2 text-[16px] font-medium text-[#eef0f5]">{item.title}</h4>
+                <p className="mt-2 text-[13px] leading-relaxed text-[#a3a9b8]">{item.summary}</p>
               </div>
-              <h4 className="mt-2 text-[16px] font-medium text-[#eef0f5]">{item.title}</h4>
-              <p className="mt-1.5 text-[13px] leading-relaxed text-[#a3a9b8]">{item.desc}</p>
+
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#eef0f5]/[0.06] pt-3">
+                <span className="font-mono text-[12px] tabular-nums text-[#4cc38a]">
+                  {item.highlight}
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {item.skills.map((s) => (
+                    <span
+                      key={s}
+                      className="rounded-[4px] border border-[#eef0f5]/[0.08] bg-[#07080d] px-2 py-0.5 font-mono text-[11px] text-[#7a8296]"
+                    >
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
           ))}
         </div>
