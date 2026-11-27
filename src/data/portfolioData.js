@@ -375,7 +375,7 @@ export const telemetryData = {
 export const education = {
   degree: "Bachelor of Engineering in Computer Engineering",
   institution: "Shah & Anchor Kutchhi Engineering College (SAKEC), Mumbai",
-  period: "2022–2026",
+  period: "2026–2029",
   location: "Mumbai, Maharashtra",
   status: "Second Year Undergraduate",
   focus: "Full-Stack Systems, Real-Time Architecture, Distributed Systems, Databases",

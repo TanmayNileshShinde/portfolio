@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import profileImg from '../assets/tanmay-profile.png';
-import { personalInfo, stats } from '../data';
+import { personalInfo, stats, education } from '../data';
 
 const coreStack = ['React 19', 'TypeScript', 'Node.js', 'WebRTC', 'Supabase', 'Firebase', 'Socket.io'];
 
@@ -80,7 +80,7 @@ export default function Hero() {
             </div>
             <div className="mt-3 flex items-center justify-between px-1 text-[13px] text-[#7a8296]">
               <span className="font-comic text-[14px] text-[#eef0f5]">{personalInfo.shortName} Shinde</span>
-              <span className="font-mono text-[12px]">BE Computer Engineering · 2022–2026</span>
+              <span className="font-mono text-[12px]">BE Computer Engineering · {education.period}</span>
             </div>
           </div>
         </div>

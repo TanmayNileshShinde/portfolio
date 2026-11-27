@@ -6,7 +6,7 @@ export const stats = [
   { value: `${projectsList.length}`, label: 'Shipped systems across web & telemetry' },
   { value: '8', label: 'Interactive canvas games in React Nexus' },
   { value: `${telemetryData.github.yearCommits}`, label: 'Annual GitHub contributions' },
-  { value: '2026', label: 'BE Computer Engineering graduation' },
+  { value: '2029', label: 'BE Computer Engineering graduation' },
 ];
 
 export const skillsCategories = techStackCategories.map((cat) => ({
