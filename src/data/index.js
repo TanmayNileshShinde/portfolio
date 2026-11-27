@@ -1,11 +1,11 @@
 export * from './portfolioData';
 
-import { personalInfo, techStackCategories, projectsList, education } from './portfolioData';
+import { personalInfo, techStackCategories, projectsList, education, telemetryData } from './portfolioData';
 
 export const stats = [
   { value: `${projectsList.length}`, label: 'Shipped systems across web & telemetry' },
   { value: '8', label: 'Interactive canvas games in React Nexus' },
-  { value: '528', label: 'Recorded yearly GitHub commits' },
+  { value: `${telemetryData.github.yearCommits}`, label: 'Annual GitHub contributions' },
   { value: '2026', label: 'BE Computer Engineering graduation' },
 ];
 
