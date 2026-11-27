@@ -279,19 +279,8 @@ export const archiveRecords = [
     link: "https://github.com/TanmayNileshShinde",
   },
   {
-    id: "rec-2",
-    num: "02",
-    title: "Combat Management & Training Systems Research Publication",
-    issuer: "International Journal of Engineering Research & Technology",
-    date: "2025",
-    category: "Publication",
-    description:
-      "Co-authored paper examining low-latency state distribution in simulated tactical combat training environments.",
-    link: "https://github.com/TanmayNileshShinde",
-  },
-  {
     id: "rec-3",
-    num: "03",
+    num: "02",
     title: "Full-Stack Web Development Specialization",
     issuer: "Meta / Coursera",
     date: "2024",
@@ -302,7 +291,7 @@ export const archiveRecords = [
   },
   {
     id: "rec-4",
-    num: "04",
+    num: "03",
     title: "Best UI/UX Architecture Award — Technathon 2026",
     issuer: "Technathon Engineering Conclave",
     date: "2026",
@@ -313,7 +302,7 @@ export const archiveRecords = [
   },
   {
     id: "rec-5",
-    num: "05",
+    num: "04",
     title: "Getting Started with Linux Fundamentals (RH104)",
     issuer: "Red Hat",
     date: "2026",
@@ -324,7 +313,7 @@ export const archiveRecords = [
   },
   {
     id: "rec-6",
-    num: "06",
+    num: "05",
     title: "Cloud Databases & Reactive State — Supabase & Firebase",
     issuer: "Cloud Computing Academy",
     date: "2024",
@@ -335,7 +324,7 @@ export const archiveRecords = [
   },
   {
     id: "rec-7",
-    num: "07",
+    num: "06",
     title: "JavaScript Algorithms and Data Structures",
     issuer: "freeCodeCamp",
     date: "2023",
@@ -346,7 +335,7 @@ export const archiveRecords = [
   },
   {
     id: "rec-8",
-    num: "08",
+    num: "07",
     title: "Postman API Fundamentals Student Expert",
     issuer: "Postman",
     date: "2024",
@@ -404,7 +393,6 @@ export const education = {
     "Hands-on systems work with WebRTC, WebSockets, PostgreSQL, and Node.js services",
   ],
   achievements: [
-    "Published paper on low-latency simulation in tactical training software",
     "1st place in Internal Hackathon 2025 for real-time collaboration tooling",
     "Led full-stack implementation across multiple student engineering projects",
   ],

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowUpRight, Award, Check, Search, X } from 'lucide-react';
 import { archiveRecords } from '../data/portfolioData';
 
-const categories = ['All', 'Certificate', 'Hackathon', 'Publication'];
+const categories = ['All', 'Certificate', 'Hackathon'];
 
 export default function Archive() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -34,13 +34,13 @@ export default function Archive() {
       <div className="mb-10 space-y-6">
         <div className="max-w-2xl">
           <div className="font-mono text-[12px] text-[#7a8296]">
-            <span className="text-[#38bdf8]">05</span> · Credentials and papers
+            <span className="text-[#38bdf8]">05</span> · Credentials
           </div>
           <h2 className="mt-2 text-[32px] font-medium leading-[1.15] tracking-[-0.02em] text-[#eef0f5]">
             Archive and milestones
           </h2>
           <p className="mt-3 text-[15px] leading-relaxed text-[#a3a9b8]">
-            Verified hackathon placements, published research, and technical certifications.
+            Verified hackathon placements and technical certifications.
           </p>
         </div>
 
