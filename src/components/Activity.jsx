@@ -82,6 +82,7 @@ export default function Activity() {
   const [githubData, setGithubData] = useState(githubSnapshot);
   const [leetcodeData, setLeetcodeData] = useState(telemetryData.leetcode);
   const [isLiveSynced, setIsLiveSynced] = useState(false);
+  const [isLeetcodeSynced, setIsLeetcodeSynced] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -140,7 +141,12 @@ export default function Activity() {
               hardTotal: lcJson.totalHard ?? prev.hardTotal,
               acceptanceRate: acceptance,
               ranking: lcJson.ranking ? `#${Number(lcJson.ranking).toLocaleString('en-US')}` : prev.ranking,
+              contributionPoint:
+                typeof lcJson.contributionPoint === 'number'
+                  ? lcJson.contributionPoint
+                  : prev.contributionPoint,
             }));
+            setIsLeetcodeSynced(true);
           }
         }
       } catch {
@@ -338,16 +344,21 @@ export default function Activity() {
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#7a8296]">Max streak</span>
+                <span className="text-[#7a8296]">Contribution points</span>
                 <span className="font-mono tabular-nums text-[#eef0f5]">
-                  {leetcodeData.streak}
+                  {leetcodeData.contributionPoint}
                 </span>
               </div>
             </div>
           </div>
 
           <div className="flex flex-col justify-between rounded-[14px] border border-[#eef0f5]/[0.08] bg-[#11141c] p-6 md:col-span-8">
-            <div className="text-[14px] font-medium text-[#eef0f5]">Difficulty breakdown</div>
+            <div className="flex items-center justify-between">
+              <span className="text-[14px] font-medium text-[#eef0f5]">Difficulty breakdown</span>
+              <span className="font-mono text-[12px] text-[#7a8296]">
+                {isLeetcodeSynced ? 'Synced live from LeetCode' : 'Verified profile snapshot'}
+              </span>
+            </div>
 
             <div className="my-6 space-y-5">
               {[
@@ -381,23 +392,29 @@ export default function Activity() {
                   <div className="h-2 w-full overflow-hidden rounded-[4px] bg-[#07080d]">
                     <div
                       className={`h-full ${row.color}`}
-                      style={{ width: `${(row.count / row.total) * 100}%` }}
+                      style={{
+                        width:
+                          row.count > 0
+                            ? `${Math.max(1.5, (row.count / row.total) * 100)}%`
+                            : '0%',
+                      }}
                     />
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 border-t border-[#eef0f5]/[0.08] pt-4 font-mono text-[12px] text-[#7a8296]">
-              <span>Badges:</span>
-              {leetcodeData.badges.map((badge) => (
-                <span
-                  key={badge}
-                  className="rounded-[6px] border border-[#eef0f5]/[0.08] bg-[#07080d] px-2.5 py-1 text-[#a3a9b8]"
-                >
-                  {badge}
-                </span>
-              ))}
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#eef0f5]/[0.08] pt-4 font-mono text-[12px] text-[#7a8296]">
+              <span>leetcode.com/u/{leetcodeData.username}</span>
+              <a
+                href={`https://leetcode.com/u/${leetcodeData.username}/`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ease-unslop inline-flex items-center gap-1 text-[#38bdf8] transition-colors duration-150 hover:text-[#eef0f5]"
+              >
+                <span>View profile</span>
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+              </a>
             </div>
           </div>
         </div>
