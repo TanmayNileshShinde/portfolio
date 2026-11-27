@@ -271,7 +271,7 @@ export const archiveRecords = [
     id: "rec-1",
     num: "01",
     title: "Internal Hackathon 2025 — Winner & Best Innovation",
-    issuer: "SAKEC ACM Student Chapter",
+    issuer: "VPM Diploma College",
     date: "2025",
     category: "Hackathon",
     description:
