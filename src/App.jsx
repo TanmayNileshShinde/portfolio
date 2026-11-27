@@ -15,34 +15,7 @@ export default function App() {
     if (localStorage.getItem('portfolio_font') === 'comic') {
       document.documentElement.dataset.font = 'comic';
     }
-
-    const handleScroll = () => {
-      const sections = [
-        { id: 'contact', title: 'Contact — Tanmay Shinde' },
-        { id: 'education', title: 'Education — Tanmay Shinde' },
-        { id: 'archive', title: 'Archive — Tanmay Shinde' },
-        { id: 'activity', title: 'Activity — Tanmay Shinde' },
-        { id: 'projects', title: 'Projects — Tanmay Shinde' },
-        { id: 'skills', title: 'Skills — Tanmay Shinde' },
-        { id: 'about', title: 'About — Tanmay Shinde' },
-      ];
-
-      const scrollPos = window.scrollY + 240;
-      let matched = 'Tanmay Shinde — Full Stack Engineer';
-
-      for (const section of sections) {
-        const el = document.getElementById(section.id);
-        if (el && scrollPos >= el.offsetTop) {
-          matched = section.title;
-          break;
-        }
-      }
-
-      document.title = matched;
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    document.title = 'Tanmay Shinde';
   }, []);
 
   return (
