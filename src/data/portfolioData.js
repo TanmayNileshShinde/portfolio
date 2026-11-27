@@ -377,7 +377,7 @@ export const education = {
   institution: "Shah & Anchor Kutchhi Engineering College (SAKEC), Mumbai",
   period: "2022–2026",
   location: "Mumbai, Maharashtra",
-  status: "Final Year Undergraduate",
+  status: "Second Year Undergraduate",
   focus: "Full-Stack Systems, Real-Time Architecture, Distributed Systems, Databases",
   coursework: [
     "Data Structures & Algorithms",
